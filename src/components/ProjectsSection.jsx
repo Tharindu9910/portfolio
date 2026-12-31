@@ -71,7 +71,6 @@ const projects = [
     image: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?w=1400&q=80',
     imageAlt: 'Abstract network nodes on dark background',
     title: 'Saniro ERP',
-    badge: 'Preparing for launch',
     description:
       'Multi-branch ERP for a steel fabrication and roofing business: job cards, roofing orders, stock, cash and customer credit in one system, with a double-entry ledger, stock reservations and 390+ automated tests.',
     linkText: 'CASE STUDY',
