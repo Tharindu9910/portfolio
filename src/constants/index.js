@@ -4,7 +4,7 @@
  */
 
 // Update this whenever the site content changes — shown in the footer.
-export const LAST_UPDATED = "OCT 2026";
+export const LAST_UPDATED = "DEC 2026";
 
 export const PROJECTS = [
   {
@@ -13,7 +13,7 @@ export const PROJECTS = [
     title: "<accent>WAREHOUSE</accent> WORKFLOW PLATFORM",
     shortTitle: "Warehouse Workflow",
     tagline:
-      "An event-sourced workflow platform that tracks every purchase order through every stage of its journey across the operational teams of a third-party logistics warehouse, replacing Excel tracking, a partial in-house tool and printed pick sheets marked up by hand with live tablet, desktop and overhead-screen workflows",
+      "An event-sourced workflow platform that tracks every purchase order through 11 stages and 9 operational teams of a third-party logistics warehouse, replacing Excel tracking, a partial in-house tool and printed pick sheets marked up by hand with live tablet, desktop and overhead-screen workflows",
     role: "Software Engineer (Team Member)",
     timeline: "2026",
     techStack: ["Python", "FastAPI", "SQLAlchemy (async)", "PostgreSQL", "React", "TypeScript", "WebSockets", "RabbitMQ", "Docker", "Cloud Run"],
@@ -73,7 +73,7 @@ export const PROJECTS = [
     metrics: [
       { value: "<1s", label: "Live Update Target" },
       { value: "0", label: "Destructive Writes" },
-      { value: "1", label: "Source of Truth" },
+      { value: "11", label: "Stages Across 9 Teams" },
     ],
   },
   {
@@ -116,6 +116,7 @@ export const PROJECTS = [
       { title: "AI Integration", body: "Gemini Live API sessions with ephemeral tokens, a secondary director model for affect and gaze, context compression for long conversations, and latency-first configuration." },
       { title: "Backend & Data", body: "FastAPI and SQLModel services: prompt versioning with an admin UI, API keys and quotas, and a non-blocking transcript and metrics pipeline on PostgreSQL." },
       { title: "Cloud & Cost", body: "Cloud Run with secrets in Secret Manager, and per-turn cost reconciliation against the provider's billing data." },
+      { title: "Automated Testing", body: "A 780-test suite covering latency, articulation accuracy and interrupt handling." },
     ],
     gallery: [],
     challenges: [
@@ -151,7 +152,7 @@ export const PROJECTS = [
     title: "<accent>EPITONI</accent> SAAS PLATFORM",
     shortTitle: "Epitoni SaaS",
     tagline:
-      "A serverless customer-engagement platform that lets local businesses publish promotions, run loyalty programs and reach opted-in customers — matched by interest through a Neo4j graph of tags",
+      "A serverless customer-engagement platform that lets local businesses publish promotions, run loyalty programs and reach opted-in customers — matched by interest through a Neo4j graph of tags. Live on the App Store and Google Play.",
     role: "Full Stack Developer (Primary Engineer)",
     timeline: "14 Months (Aug 2024 - Sep 2025)",
     techStack: ["React", "Redux Toolkit", "Python", "Cloud Functions", "API Gateway", "Firestore", "Neo4j", "Firebase Auth"],
@@ -269,21 +270,22 @@ export const PROJECTS = [
     title: "<accent>NEO-JI</accent> AGENTIC AI",
     shortTitle: "Agentic AI",
     tagline:
-      "A drop-in conversational AI widget for any website — voice, text, and real-time chat in one script tag.",
+      "A tool-calling AI support agent for a card and account business. Customers can check a card's status, block a card or report it lost over web chat, WhatsApp and voice, with security checks that run in code, not in the prompt.",
     role: "Full Stack Engineer",
-    timeline: "3 Months(Ongoing)",
+    timeline: "2025",
     techStack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "OpenAI API",
+      "Claude API",
       "Preact",
       "Shadow DOM",
-      "Python",
-      "Flask",
       "WebSockets",
-      "Deepgram",
-      "OpenAI GPT",
       "JWT",
-      "OTP / MFA",
-      "Google Cloud Platform",
-      "CDN",
+      "Deepgram",
+      "WhatsApp Cloud API",
+      "pytest",
     ],
     heroImage: {
       src: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1400&q=80",
@@ -291,43 +293,38 @@ export const PROJECTS = [
     },
     architecture: {
       body: [
-        "Neo-Ji is built as a <accent>two-layer system</accent>: a lightweight embeddable frontend widget and a Python Flask backend that orchestrates AI, voice, and session services.",
-        "The frontend widget is built with <accent>Preact</accent> and bundled for CDN distribution. It uses <accent>Shadow DOM</accent> to fully isolate its styles and scripts from the host page, ensuring zero CSS or JS conflicts regardless of the site it is embedded on. Website owners integrate it via a <accent>single script tag</accent> with no build step or framework dependency required.",
-        "The backend is a <accent>Flask API server</accent> deployed on <accent>Google Cloud Platform</accent>. It manages <accent>WebSocket connections</accent> for real-time bidirectional messaging, routes conversation turns to the <accent>OpenAI GPT API</accent>, and handles <accent>Deepgram</accent> speech-to-text and text-to-speech streams for voice interaction.",
-        "<accent>Async processing</accent> was implemented across read/write operations to handle concurrent users without bottlenecks, resulting in a <accent>35% improvement in API throughput</accent>.",
+        "Neo-Ji has two layers: a lightweight chat widget that embeds in any website, and a <accent>FastAPI</accent> backend that runs the agent, its tools and the customer's session.",
+        "The widget is built with <accent>Preact</accent> and uses <accent>Shadow DOM</accent> to isolate its styles from the host page. Site owners add it with a <accent>single script tag</accent>, with no build step or framework required.",
+        "The backend holds <accent>WebSocket</accent> connections for live chat, uses <accent>Deepgram</accent> for voice and connects to the <accent>WhatsApp Cloud API</accent>. The agent loop is written by hand behind a <accent>provider-neutral interface</accent>, with limits on steps and time.",
+        "<accent>PostgreSQL</accent> replaced an earlier Firestore backend. It also runs the WhatsApp job queue, so no separate message broker is needed.",
       ],
     },
     techinical_decisions: {
       body: [
-        "Preact over React: Preact was chosen for the widget layer due to its significantly smaller bundle size (~3kb vs ~45kb), which is critical for a CDN-distributed embed that must load fast on any third-party site.",
-        "Shadow DOM for style isolation: Rather than relying on CSS namespacing or scoped classes, Shadow DOM provides hard browser-level encapsulation. This was the only reliable way to guarantee the widget renders correctly across arbitrary host pages with unknown stylesheets.",
-        "WebSockets over HTTP polling: Polling introduced visible lag in conversational turns. A persistent WebSocket connection eliminated this, achieving under 50ms message latency and making the chat feel instant.",
-        "Deepgram for voice: Deepgram was selected over alternatives for its streaming STT accuracy and low-latency TTS, enabling a full duplex voice experience directly in the browser widget without requiring any native app or plugin.",
+        "<accent>Guardrails in code, not the prompt.</accent> Account tools need a verified session, and the code checks it before a tool runs. Whatever a user talks the model into saying, it cannot skip that check.",
+        "<accent>Every tool call is recorded.</accent> Calls are written to an append-only audit log, so there is a record of what the agent did.",
+        "<accent>A queue inside PostgreSQL.</accent> WhatsApp jobs are claimed using SKIP LOCKED leases and retried with backoff, so workers never pick up the same job at once and failed jobs are tried again.",
+        "<accent>Preact and Shadow DOM for the widget.</accent> Preact keeps the embed small, and Shadow DOM keeps the host page's stylesheet from breaking the widget, or the widget from breaking the page.",
       ],
-      image: {
-        src: "/projects/widget/widget_architecture.png",
-        alt: "Graph database visualization with interconnected nodes and relationships",
-      },
     },
     gallery: [
       {
         src: "/projects/widget/w2-center.png",
-        alt: "Analytics query builder interface",
-        title: "Query Builder Interface",
-        caption:
-          "Drag-and-drop OLAP query construction for non-technical users.",
+        alt: "Neo-Ji chat widget",
+        title: "Chat Widget",
+        caption: "The embeddable support widget.",
       },
     ],
     challenges: [
       {
         num: "01",
-        title: "Style isolation across unknown host pages",
-        body: "Embedding a widget on arbitrary third-party websites means encountering unpredictable CSS environments. Standard scoped class approaches were unreliable. Shadow DOM was adopted to enforce hard browser-level style encapsulation, preventing leakage in both directions and ensuring the widget always renders correctly regardless of the host page's stylesheet.",
+        title: "Letting an AI Touch Accounts",
+        body: "Blocking a card is a real action, so a persuasive message must never be enough to trigger it. Permission checks sit in the tool layer, outside the model's control, and every call is logged.",
       },
       {
         num: "02",
-        title: "Achieving real-time latency at scale",
-        body: "Early prototypes used HTTP polling for message delivery, which introduced noticeable lag between user input and AI response. Switching to a persistent WebSocket architecture eliminated the overhead of repeated handshakes, reducing round-trip message latency to under 50ms. Async processing was also applied across Flask endpoints to prevent I/O blocking under concurrent sessions, improving overall API throughput by 35%.",
+        title: "Testing a Model-Driven System",
+        body: "Live model replies vary from run to run, which makes tests unreliable. About 170 pytest tests use a scripted model against a real PostgreSQL database, so the agent loop, tools and queue are tested the same way every time. CI adds static analysis and secret scanning.",
       },
     ],
     challengeImage: {
@@ -335,9 +332,9 @@ export const PROJECTS = [
       alt: "Abstract data flow visualization",
     },
     metrics: [
-      { value: "<50ms", label: "Message latency via WebSockets" },
-      { value: "95%+", label: "Voice transcription accuracy" },
-      { value: "35%", label: "Improvement in API throughput" },
+      { value: "~170", label: "Automated Tests" },
+      { value: "3", label: "Channels: Web, WhatsApp, Voice" },
+      { value: "100%", label: "Tool Calls Audit-Logged" },
     ],
   },
 
@@ -442,7 +439,7 @@ export const PROJECTS = [
     tagline:
       "Real-time face recognition-driven attendance tracking with rule-based logic for 11 attendance scenarios",
     role: "Full-Stack Developer",
-    timeline: "1–2 Months",
+    timeline: "2026",
     techStack: [
       "FastAPI",
       "Next.js",
@@ -529,44 +526,67 @@ export const PROJECTS = [
   {
     id: "saniro-operations",
     caseNumber: 7,
-    title: "<accent>SANIRO</accent> MULTI-BRANCH OPERATIONS PLATFORM",
-    shortTitle: "Saniro Operations Platform",
+    title: "<accent>SANIRO ERP</accent> MULTI-BRANCH OPERATIONS PLATFORM",
+    shortTitle: "Saniro ERP",
+    status: "Built · Preparing for launch",
     tagline:
-      "A multi-branch operations platform for an eight-branch steel fabrication and roofing business. It is replacing paper job cards with one system for workshop jobs, roofing orders, hardware sales, payments and branch stock, so every sheet of steel and every hour of labour is tracked and billed correctly.",
-    role: "Full Stack Engineer (Two-Engineer Team)",
-    timeline: "Jun 2026 – Present (In Progress)",
-    techStack: ["TypeScript", "NestJS", "PostgreSQL", "TypeORM", "React 19", "TanStack Query", "TanStack Router", "Zod", "SSE", "Playwright", "Turborepo"],
+      "A custom ERP for an eight-branch steel fabrication and roofing business, built to replace paper bills and a legacy desktop app. Workshop jobs, roofing orders, hardware sales, stock, cash and customer credit run in one system, with the first three branches set up.",
+    role: "Freelance Full-Stack Engineer",
+    timeline: "Jun 2026 – Present",
+    techStack: ["TypeScript", "NestJS", "PostgreSQL", "TypeORM", "React 19", "TanStack Query", "TanStack Router", "TanStack Table", "Zustand", "Zod", "CASL", "SSE", "Jest", "Playwright", "Turborepo"],
     heroImage: {
       src: "https://images.unsplash.com/photo-1639322537228-f710d846310a?w=1400&q=80",
       alt: "Abstract network nodes on dark background",
     },
+    rolloutNote:
+      "The core build is complete. Client testing and go-live come next.",
+    rollout: [
+      { state: "done", title: "Foundation, workshop & stock", body: "Jun – Nov 2026. Monorepo and shared contract, job cards and work orders, stock reservations, role queues, inter-branch transfers, petty cash and dashboards." },
+      { state: "done", title: "Roofing, cash & customer credit", body: "Dec 2026. Roofing orders priced by coil and pattern, cashier shifts, goods receipts, customer credit accounts, a simpler checkout and a data-driven catalogue." },
+      { state: "current", title: "Launch preparation", body: "Getting the finished build ready for client testing and go-live." },
+      { state: "planned", title: "After launch", body: "Offline sync, a dedicated background job queue and server-side PDF generation." },
+    ],
     architecture: {
       body: [
-        "The platform is a <accent>TypeScript monorepo</accent> (pnpm workspaces + Turborepo) with a <accent>NestJS</accent> API, a <accent>React 19</accent> web app and a shared contract package. The shared package holds every enum, Zod schema, order state machine and error code, so the API and the UI can never drift apart.",
-        "The API is split into 16 domain modules (job cards, roofing orders, hardware sales, payments, ledger, inventory, stock transfers, price list, gate passes, workers, permissions and more) over a <accent>PostgreSQL</accent> schema of 38 tables. Each module follows controller, service and repository layers. Every input is validated with Zod at the boundary and every failure returns a stable error code.",
-        "A job card (the customer's order) holds many <accent>work orders</accent>, one per operation: cut, bend, pipe bending, sheet rolling or coil cutting. Each work order carries its measurements in a JSONB spec block and is priced from a central rate table. A line with no matching rate becomes a customized job that a supervisor prices by hand.",
-        "Seven roles, from cashier and supervisor to head-office auditor, see screens filtered to their branch and permissions. Queues update live over <accent>Server-Sent Events</accent>, and PostgreSQL is the only infrastructure the system needs.",
+        "The platform is a <accent>TypeScript monorepo</accent> (pnpm workspaces + Turborepo) with a <accent>NestJS</accent> API, a <accent>React 19</accent> web app and a shared contract package. The shared package holds the enums, Zod schemas, state machines, permissions, error codes and <accent>pricing rules</accent>, so the order form and the API calculate a price with the same code.",
+        "The API has 26 feature modules over a <accent>PostgreSQL</accent> model of 43 entities, covering orders, payments, ledger, inventory, transfers, cash shifts, customer credit, approvals and audit. Each follows controller, service and repository layers, request bodies are validated with Zod, and the UI responds to stable error codes instead of message text.",
+        "A job card (the customer's order) holds many <accent>work orders</accent>, one per operation: cut, bend, pipe bending, sheet rolling or coil cutting. Roofing orders are priced by <accent>coil and sheet pattern</accent>, with lengths in the units the shop uses. Work with no standard price is flagged for a supervisor to price by hand.",
+        "Seven roles, from cashier and supervisor to head-office auditor, work from screens filtered to their branch and permissions. Queues update live over <accent>Server-Sent Events</accent>, and PostgreSQL is the only infrastructure the system needs.",
       ],
     },
     techinical_decisions: {
       body: [
-        `<accent>One database, no Redis.</accent> PostgreSQL is the only service. Live updates are in-process SSE and caching is in memory. For a business of this size that removes a whole class of moving parts while still meeting the under-3-second queue refresh target.`,
-        `<accent>Money is integers, and the ledger is append-only.</accent> All amounts are stored as cents. A payment and its ledger entry are written in one transaction, and only the LedgerService may write to the ledger. A job card cannot close until its balance due is exactly zero.`,
-        `<accent>Branch isolation is enforced on the server.</accent> The branch is never taken from the request body; it comes from the user's role. Head-office roles can read every branch, but any write they attempt on branch work is refused with a 403. Watching and transacting stay separate.`,
-        `<accent>Concurrency is handled in the data layer.</accent> Every write sends the record's version (optimistic locking), create calls carry a client request ID so retries never create duplicates, and the database itself checks that stock can never go below zero.`,
+        `<accent>One database, no Redis.</accent> PostgreSQL is the only service to run. Live updates use in-process SSE and scheduled work uses in-process cron, which keeps hosting and maintenance simple for a business of this size.`,
+        `<accent>Every payment balances.</accent> Money is stored as integer cents. A payment and its double-entry ledger postings are written in one transaction, the ledger is append-only, and a single service is allowed to write to it.`,
+        `<accent>Safe against retries and concurrent edits.</accent> Orders and payments carry an idempotency key, so a repeated request returns the original record. Orders also carry a version number, so a stale edit is refused instead of overwriting newer work.`,
+        `<accent>Branch isolation is enforced on the server.</accent> The API resolves which branch a user may act on. Head-office roles can view every branch, but any write they attempt on branch work is refused.`,
+        `<accent>An audit trail captured by the database.</accent> Triggers record changes to audited tables with the person and their role at that moment. A daily job seals each day with a SHA-256 digest chained to the day before, so later edits show up as a mismatch.`,
       ],
     },
+    contributions: [
+      { title: "Requirements gathering", body: "Worked on-site with everyone from the owner to the cashier, turning paper bills and a legacy desktop app into system requirements." },
+      { title: "Stock reservations", body: "Stock is held when an order is saved and enforced with PostgreSQL row locks and constraints, so two orders cannot claim the same steel." },
+      { title: "Ledger & payments", body: "A double-entry ledger with atomic posting, idempotency keys and optimistic locking, making every payment traceable." },
+      { title: "Access control", body: "Role-based access with 81 permissions, checked on the server together with branch isolation." },
+      { title: "Live role queues", body: "Cashier, workshop, order and hardware queues that stay up to date across counters over SSE." },
+      { title: "Shared schemas & pricing", body: "Zod schemas and pricing rules in one package, used by both the API and the UI." },
+    ],
     gallery: [],
     challenges: [
       {
         num: "01",
         title: "Stock Promised Twice",
-        body: "Stock was only checked when work started, so two paid orders could count on the same sheets. We added a reservation layer that holds stock as soon as an order is saved (available = on hand − reserved) and consumes the hold when the line starts. Shortages need an audited branch override. A backfill script and an integrity check (reserved = sum of open holds) moved existing orders over safely.",
+        body: "Stock was only checked when work started, so two paid orders could count on the same sheets. Stock is now held as soon as an order is saved (available = on hand − reserved) and consumed when work begins. The database refuses to reserve more than is on hand, and a genuine shortage needs an authorised, audited override.",
       },
       {
         num: "02",
-        title: "Rules That Disagreed",
-        body: "The approved prototype, the data model and the PRD's 26 business rules conflicted in several places, such as whether unpaid orders could reach the workshop. Each conflict was resolved with the product owner and written up as a numbered decision record, so both engineers built on the same rules and the reasoning is still there for whoever maintains the system next.",
+        title: "Two Taps, One Payment",
+        body: "Two quick taps could both pass the \"already made?\" check and create the same payment twice. Each request now carries a unique ID backed by a database index. If a second request loses the race, the API returns the record the first one created.",
+      },
+      {
+        num: "03",
+        title: "Rules That Kept Moving",
+        body: "The shop's rules became clearer as the build went on; roofing pricing alone was revised several times. Each change was confirmed with the product owner and written up as one of 50 numbered decision records, so the reasoning is there for whoever maintains the system next.",
       },
     ],
     challengeImage: {
@@ -574,9 +594,9 @@ export const PROJECTS = [
       alt: "Complex data structures with glowing network architecture",
     },
     metrics: [
-      { value: "104", label: "REST Endpoints Across 16 Modules" },
-      { value: "8", label: "Branches Unified on One System" },
-      { value: "38", label: "PostgreSQL Tables" },
+      { value: "390+", label: "Automated Tests" },
+      { value: "81", label: "Permissions Across 7 Roles" },
+      { value: "26", label: "Backend Modules" },
     ],
   },
 ];

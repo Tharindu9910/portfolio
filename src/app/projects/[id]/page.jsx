@@ -8,68 +8,6 @@ import { use } from 'react';
 import { PROJECTS } from '../../../constants'
 
 /* ═══════════════════════════════════════════════════════════════
-   STATIC DATA
-═══════════════════════════════════════════════════════════════ */
-const TECH_STACK = ['React', 'Flask', 'Neo4j', 'Firestore', 'GCP']
-
-const META = [
-  { label: 'Role', value: 'Lead Full Stack Engineer', span: 1 },
-  { label: 'Timeline', value: '8 Months (2023)', span: 1 },
-  { label: 'Tech Stack', value: null, span: 2 },
-]
-
-const GALLERY = [
-  {
-    src: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80',
-    alt: 'Real-time analytics dashboard showing metrics',
-    title: 'Real-time Analytics Dashboard',
-    caption: 'Unified telemetry and performance visualization engine.',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80',
-    alt: 'Microservices management console interface',
-    title: 'Microservices Management Console',
-    caption: 'Orchestration interface for distributed service clusters.',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=900&q=80',
-    alt: 'Data relationship mapper visualization',
-    title: 'Data Relationship Mapper',
-    caption: 'Visualizing non-linear entity connections in Neo4j.',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80',
-    alt: 'Enterprise settings and configuration interface',
-    title: 'Global Identity Manager',
-    caption: 'Centralized access control and user permissioning module.',
-  },
-]
-
-const CHALLENGES = [
-  {
-    num: '01',
-    title: 'Distributed Consistency',
-    body: 'Maintaining transactional integrity across distributed Flask services required implementing a sophisticated Saga pattern, ensuring data stayed synchronized between Neo4j and our metadata caches.',
-  },
-  {
-    num: '02',
-    title: 'Graph Query Optimization',
-    body: 'Complex deep-path queries in Neo4j were initially causing high latency. We optimized Cypher queries and implemented a multi-layered caching strategy that slashed response times by 30%.',
-  },
-]
-
-const METRICS = [
-  { value: '99.9%', label: 'Uptime SLA Maintained' },
-  { value: '30%', label: 'Query Latency Reduction' },
-  { value: '15+', label: 'Microservices on GCP' },
-]
-
-const FOOTER_LINKS = [
-  { col: ['Github', 'LinkedIn', 'Twitter'] },
-  { col: ['Case Studies', 'Documentation', 'Privacy'] },
-]
-
-/* ═══════════════════════════════════════════════════════════════
    TINY ATOMS
 ═══════════════════════════════════════════════════════════════ */
 const C = {

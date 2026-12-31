@@ -7,63 +7,67 @@ import Link from 'next/link'
 /* ═══════════════════════════════════════════════════════════════
    DATA
 ═══════════════════════════════════════════════════════════════ */
+const RESUME_FILE = '/Tharindu_Thennakoon_CV.pdf'
+
 const STACK = [
   {
     icon: '▣',
     label: 'FRONTEND',
-    items: ['React / Next.js', 'TypeScript', 'Tailwind CSS', 'Redux / Zustand', 'Astro', 'Three.js', 'Flutter / Riverpod'],
+    items: ['React / Next.js', 'TypeScript / JavaScript', 'Tailwind CSS / Vite', 'Redux / Zustand', 'Three.js', 'Astro', 'Flutter / Riverpod'],
   },
   {
     icon: '■',
-    label: 'BACKEND',
-    items: ['Python / Node.js / Express', 'Flask / FastAPI / Django', 'NestJS', 'PostgreSQL / MySQL', 'MongoDB / Firestore', 'Neo4J / Elasticsearch', 'RAG / LLMs / FAISS', 'Gemini Live API'],
+    label: 'BACKEND & DATA',
+    items: ['Python / FastAPI / Flask', 'Node.js / NestJS / Express', 'SQLAlchemy', 'PostgreSQL / MySQL', 'MongoDB / Firestore', 'Neo4j / Elasticsearch', 'REST / OpenAPI'],
+  },
+  {
+    icon: '◆',
+    label: 'AI & TESTING',
+    items: ['LLM Agents / Tool Calling', 'RAG / Embeddings / FAISS', 'Gemini Live API', 'Claude Code', 'Jest / Playwright', 'pytest'],
   },
   {
     icon: '☁',
-    label: 'CLOUD',
-    items: ['GCP / AWS / Azure', 'Serverless Arch'],
-  },
-  {
-    icon: '⊞',
-    label: 'INFRASTRUCTURE',
-    items: ['CI/CD Pipelines', 'Docker', 'Linux', 'WebSockets / MQTT / Webhooks', 'OAuth 2.0 / E2EE'],
+    label: 'CLOUD & DEVOPS',
+    items: ['GCP / Cloud Run', 'AWS / Azure', 'Docker / Docker Compose', 'CI/CD / Linux / Git', 'WebSockets / MQTT / Webhooks', 'JWT / OAuth 2.0 / RBAC'],
   },
 ]
 
 const EXPERIENCE = [
   {
-    period: 'AUG 2024 — PRESENT',
+    period: 'JAN 2025 — PRESENT',
     role: 'Software Engineer',
     company: 'E-Bridge Solutions',
     companyUrl: 'https://ebridge.lk/',
     summary:
-      'Delivered software for local businesses in logistics and manufacturing, handling everything from on-site requirements gathering to architecture, implementation and deployment.',
+      'Work across R&D initiatives, automation and production software, and proof-of-concept development.',
     achievements: [
-      'Built a real-time voice AI companion on the Google Gemini Live API, streaming audio directly between browser and model to cut per-turn latency by ~280ms',
-      'Designed a from-scratch, avatar-independent facial animation engine (TypeScript, three.js) that lip-syncs a 3D avatar to streaming AI speech in real time',
-      'Implemented FastAPI endpoints and PostgreSQL queries behind dashboards and reports for an event-sourced warehouse workflow platform, with automated backend tests and real-time WebSocket updates',
-      'Designed and developed scalable backend services using Python, Flask, Neo4j, and Firestore, serving 500+ active users with sub-100ms response times',
-      'Improved data retrieval throughput by ~40% through optimized REST APIs and database queries',
-      'Developed graph-based data models using Neo4j and Cypher for complex relational data',
-      'Implemented secure authentication using JWT, RBAC, and bcrypt password hashing',
-      'Containerized applications with Docker and deployed on Google Cloud Run with zero-downtime',
-      'Built MQTT-based real-time messaging system using Mosquitto for device communication',
-      'Reduced API latency by ~30% through profiling and performance optimization'
+      'Designed and developed backend services for Epitoni, serving 500+ active users with sub-100ms average response times',
+      'Implemented FastAPI endpoints and PostgreSQL queries behind dashboards and reports for an event-sourced warehouse workflow platform',
+      'Built Lumina, a real-time voice AI companion on the Gemini Live API, streaming audio browser-to-model to cut per-turn latency by 280ms',
+      "Designed a facial animation engine from scratch (TypeScript, Three.js) that lip-syncs Lumina's 3D avatar to streaming AI speech in real time",
+      'Built a tool-calling AI support agent for a card and account business, handling card requests over web chat, WhatsApp and voice',
+      'Set up CI/CD that builds Docker images for FastAPI services and deploys them to Google Cloud Run with zero-downtime releases',
     ],
   },
   {
-    period: 'FEB 2024 — AUG 2024',
+    period: 'JUL 2024 — JAN 2025',
     role: 'Junior Software Engineer',
     company: 'E-Bridge Solutions',
     companyUrl: 'https://ebridge.lk/',
     summary:
-      'Contributed to frontend and mobile application development, delivering production-ready features in an agile environment.',
+      'Worked on the first MVP of Epitoni, a customer-engagement platform built around delivering the right offer to the right person.',
     achievements: [
-      'Developed responsive frontend applications using React.js and Next.js, delivering 5+ production features per sprint',
-      'Built cross-platform mobile modules using Flutter and Riverpod',
-      'Actively participated in agile processes including daily scrums and sprint planning',
+      'Developed responsive web front ends in React and Next.js',
+      'Built cross-platform mobile app modules in Flutter, using Riverpod for state management',
+      'Worked in Agile sprints, with daily scrums and sprint planning',
     ],
   },
+]
+
+const CERTIFICATIONS = [
+  { name: 'AWS Cloud Practitioner Essentials', issuer: 'Amazon Web Services (AWS)' },
+  { name: 'MERN Stack Development', issuer: 'LinkedIn Learning' },
+  { name: 'Neo4j Graph Database with Python', issuer: 'Neo4j Graph Academy' },
 ]
 
 const CONTACT = [
@@ -197,11 +201,11 @@ export default function ResumePage() {
                 fontSize:'clamp(13px,1.5vw,15.5px)', color:'#777',
                 lineHeight:1.7, maxWidth:'420px',
               }}>
-                Software Engineer crafting{' '}
+                Full-stack software engineer with 2+ years of experience{' '}
                 <strong style={{ color:'#DDD', fontWeight:600 }}>
-                  high-concurrency distributed systems
-                </strong>{' '}
-                and precision-engineered frontends.
+                  building business systems from requirements to deployment
+                </strong>
+                , including AI features.
               </p>
             </div>
 
@@ -224,11 +228,9 @@ export default function ResumePage() {
       </p>
     </div>
   </div>
-  <button onClick={()=>{
-         window.location.href='https://drive.google.com/uc?export=download&id=1BXEZ9GyIpTQHSMXA-NmbLz7R53lLHRbE'
-        }} className="btn btn-primary rp-meta-btn">
+  <a href={RESUME_FILE} download className="btn btn-primary rp-meta-btn" style={{ justifyContent:'center' }}>
     DOWNLOAD RESUME
-  </button>
+  </a>
 </div>
           </div>
 
@@ -267,7 +269,7 @@ export default function ResumePage() {
 
               {/* Resume download — sits right of the grid */}
               <div style={{ paddingLeft:'32px', flexShrink:0 }}>
-                <a href="#" className="resume-btn" style={{
+                <a href={RESUME_FILE} download className="resume-btn" style={{
                   fontFamily:'Inter,sans-serif', fontWeight:700, fontSize:'11px',
                   letterSpacing:'0.1em', textTransform:'uppercase',
                   background:'#FFD000', color:'#111',
@@ -378,6 +380,22 @@ export default function ResumePage() {
                 }}>
                   • Strong background in higher mathematics, including Linear Algebra, Calculus, and Complex Analysis.
                 </p>
+              </div>
+
+              {/* CERTIFICATIONS */}
+              <div style={{ marginTop:'48px' }}>
+                <SectionLabel text="CERTIFICATIONS" />
+                {CERTIFICATIONS.map(c => (
+                  <div key={c.name} style={{ marginBottom:'18px' }}>
+                    <p style={{
+                      fontFamily:'Inter,sans-serif', fontSize:'14px',
+                      fontWeight:600, color:'#CCC', marginBottom:'4px',
+                    }}>{c.name}</p>
+                    <p style={{
+                      fontFamily:'Inter,sans-serif', fontSize:'13px', color:'#757474',
+                    }}>{c.issuer}</p>
+                  </div>
+                ))}
               </div>
             </div>
 

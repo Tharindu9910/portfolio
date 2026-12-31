@@ -6,7 +6,7 @@ import { LAST_UPDATED } from '../constants'
 
 export default function Footer() {
   const ref = useRef(null)
-  const links = [{ label: 'GITGUB', url: "https://github.com/Tharindu9910" }, { label: 'LINKEDIN', url: "https://www.linkedin.com/in/tharindu-thennakoon" }, { label: 'MEDIUM', url: "https://medium.com/@tharindutkt" }]
+  const links = [{ label: 'GITHUB', url: "https://github.com/Tharindu9910" }, { label: 'LINKEDIN', url: "https://www.linkedin.com/in/tharindu-thennakoon" }, { label: 'MEDIUM', url: "https://medium.com/@tharindutkt" }]
   useEffect(() => {
     if (typeof window === 'undefined') return
     gsap.registerPlugin(ScrollTrigger)

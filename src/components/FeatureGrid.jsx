@@ -7,7 +7,7 @@ const features = [
   {
     num: '01',
     title: 'SYSTEM DESIGN',
-    desc: 'Distributed architectures and microservices built for 99.9% uptime.',
+    desc: 'Event-driven services, real-time pipelines and architectures designed to scale.',
   },
   {
     num: '02',

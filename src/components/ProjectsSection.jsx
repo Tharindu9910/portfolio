@@ -13,7 +13,7 @@ const projects = [
     imageAlt: 'Purchase order workflow across warehouse teams',
     title: 'Warehouse Workflow Platform',
     description:
-      'Event-sourced platform tracking purchase orders across every warehouse team of a 3PL operation, replacing Excel tracking and handwritten paper pick sheets with live tablet and overhead-screen workflows.',
+      'Event-sourced platform tracking purchase orders through 11 stages and 9 warehouse teams of a 3PL operation, replacing Excel tracking and handwritten paper pick sheets with live tablet and overhead-screen workflows.',
     linkText: 'VIEW CASE STUDY',
   },
   {
@@ -37,12 +37,12 @@ const projects = [
     linkText: 'SYSTEM SPECS',
   },
   { id:4,
-    tabs: ['React', 'Flask', 'Microservices', 'GCP' , 'Websocket', 'Docker' ],
+    tabs: ['FastAPI', 'PostgreSQL', 'Preact', 'OpenAI', 'WebSockets', 'WhatsApp'],
     image: '/projects/widget/neo-ji-home.png',
     imageAlt: 'Abstract 3D stacked layers architecture',
     title: 'Neo-Ji',
     description:
-      'Conversational AI with task execution and multi-channel delivery.',
+      'Tool-calling AI support agent that checks card status, blocks cards and takes lost-card reports over web chat, WhatsApp and voice, with security checks enforced in code rather than the prompt.',
     linkText: 'VIEW CASE STUDY',
   },
   {
@@ -70,9 +70,10 @@ const projects = [
     tabs: ['NestJS', 'React', 'PostgreSQL', 'TypeScript', 'SSE', 'Playwright'],
     image: 'https://images.unsplash.com/photo-1639322537228-f710d846310a?w=1400&q=80',
     imageAlt: 'Abstract network nodes on dark background',
-    title: 'Saniro Operations Platform',
+    title: 'Saniro ERP',
+    badge: 'Preparing for launch',
     description:
-      'Multi-branch operations platform for a steel fabrication and roofing business: workshop job cards, roofing orders, hardware sales, payments and branch stock in one system, with 7 roles and branch isolation enforced on the server. In progress.',
+      'Multi-branch ERP for a steel fabrication and roofing business: job cards, roofing orders, stock, cash and customer credit in one system, with a double-entry ledger, stock reservations and 390+ automated tests.',
     linkText: 'CASE STUDY',
   },
 ]
